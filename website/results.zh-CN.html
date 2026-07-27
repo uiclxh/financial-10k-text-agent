@@ -31,7 +31,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.zh-CN.html">Financial 10-K Text Agent</a>
-        <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span><span>菜单</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="主导航">
           <a href="index.zh-CN.html">概览</a>
           <a href="results.zh-CN.html" aria-current="page">结果</a>
           <a href="methods.zh-CN.html">方法与审计</a>
@@ -52,29 +53,230 @@
           <h1>结果与文件</h1>
           <p class="hero-hook">最强证据是波动率排序，而不是股票收益 alpha。</p>
           <p class="hero-subtitle">公开精简摘要： <code>50_company_public_fmp_alpha_2016_2025_v4</code>.</p>
-          <nav class="page-toc" aria-label="本页导航"><a href="#primary-result">主结果</a><a href="#ablation">特征消融</a><a href="#bootstrap">Bootstrap</a><a href="#coverage">覆盖率</a><a href="#reproducibility">复现</a></nav>
+          <nav class="page-toc" aria-label="本页导航"><a href="#primary-result">主结果</a><a href="#filing-trace">追踪一份年报</a><a href="#artifact-explorer">探索产物</a><a href="#ablation">特征消融</a><a href="#bootstrap">Bootstrap</a><a href="#coverage">覆盖率</a><a href="#reproducibility">复现</a></nav>
         </div>
       </section>
 
       <section class="section muted" id="primary-result">
         <div class="container">
-          <div class="result-summary-card"><div><p class="eyebrow">预注册主预测</p><h2>Ridge Rank IC = 0.2395</h2><p>对未来 20 日实现波动率有正向样本外排序信息；原始 p 值 <code>0.00067</code>.</p></div><div class="result-claim-box"><span>结论边界</span><strong>探索性波动率预测证据，不是可交易 alpha。</strong></div></div>
-          <div class="claim-pair result-claim-pair"><article class="claim-card claim-positive"><span>主预测</span><strong>Rank IC 0.2395</strong><p>预注册主预测规格完全覆盖，且方向为正。</p></article><article class="claim-card claim-negative"><span>主组合</span><strong>Sharpe -0.8539</strong><p>原始 p 值 <code>0.1147</code>; 尚未建立正式可交易 alpha。</p></article></div>
+          <div class="result-summary-card">
+            <div>
+              <p class="eyebrow">预注册主预测</p>
+              <h2>Ridge Rank IC = 0.2395</h2>
+              <p>对未来 20 日实现波动率有正向样本外排序信息；原始 p 值 <code>0.00067</code>。</p>
+            </div>
+            <div class="result-claim-box">
+              <span>正确解读</span>
+              <strong>模型预测波动率较高的公司，之后通常也排在较高波动率位置；这不是收益或交易结论。</strong>
+            </div>
+          </div>
+          <div class="claim-pair result-claim-pair">
+            <article class="claim-card claim-positive"><span>得到支持</span><strong>波动率排序</strong><p>预注册主预测规格完全覆盖，且方向为正。</p></article>
+            <article class="claim-card claim-negative"><span>尚未建立</span><strong>可交易 alpha</strong><p>主组合 Sharpe <code>-0.8539</code>，原始 p 值 <code>0.1147</code>。</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section metric-explainer-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">通俗解释</p>
+            <h2>Rank IC 表示什么，又不表示什么</h2>
+            <p>Rank IC 衡量的是排序一致性，因此回答风险排序问题，而不是投资收益问题。</p>
+          </div>
+          <div class="interpretation-grid">
+            <article class="interpretation-card">
+              <span>衡量什么</span>
+              <strong>两个排序之间的一致程度</strong>
+              <p>模型按预测未来波动率排列公司，Rank IC 将该顺序与实际实现波动率顺序比较。</p>
+            </article>
+            <article class="interpretation-card">
+              <span>正值意味着什么</span>
+              <strong>预测风险较高的公司之后通常也排得更高</strong>
+              <p>正值表示在该固定面板中存在有用的排序信息，不代表点预测完全准确。</p>
+            </article>
+            <article class="interpretation-card is-caution">
+              <span>不能证明什么</span>
+              <strong>预测精度、因果效应或交易利润</strong>
+              <p>这些需要单独的指标和更强数据；预注册组合检验没有建立 alpha。</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section"><div class="container"><div class="section-header"><p class="eyebrow">运行摘要</p><h2>应用级公开证据</h2></div><div class="metric-grid">            <div class="metric-card"><div class="metric-number">500</div><div class="metric-label">SEC 10-K 年报</div></div>
-            <div class="metric-card"><div class="metric-number">1,500</div><div class="metric-label">标签</div></div>
             <div class="metric-card"><div class="metric-number">8,133</div><div class="metric-label">样本外预测</div></div>
             <div class="metric-card"><div class="metric-number">520,465</div><div class="metric-label">特征记录</div></div>
             <div class="metric-card"><div class="metric-number">594</div><div class="metric-label">测试规格</div></div>
             <div class="metric-card"><div class="metric-number">26</div><div class="metric-label">检验族</div></div>
             <div class="metric-card"><div class="metric-number">100%</div><div class="metric-label">合格样本外覆盖率</div></div>
-            <div class="metric-card"><div class="metric-number">0 / 2</div><div class="metric-label">审计失败 / 警告</div></div></div></div></section>
+            <div class="metric-card proof-card-success"><div class="metric-number">0</div><div class="metric-label">关键审计失败</div></div>
+            <div class="metric-card proof-card-warning"><div class="metric-number">2</div><div class="metric-label">已披露范围警告</div></div></div></div></section>
+
+      <section class="section muted" id="filing-trace">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">一条真实记录，全链路展示</p>
+            <h2>追踪一份 10-K 如何通过数据管线</h2>
+            <p>这条 MSFT 2022 财年实例把 SEC 原始年报、解析文本、质量控制、文本特征和防泄漏测试标签连接起来。</p>
+          </div>
+          <div class="trace-provenance">
+            <span class="evidence-chip">真实 v4 记录</span>
+            <span>Microsoft Corporation · FY2022 · SEC EDGAR</span>
+            <span>原文节选已缩短</span>
+          </div>
+          <ol class="filing-trace" aria-label="MSFT 2022 财年 10-K 处理链路">
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">1</span><span>原始年报</span></div>
+              <h3>Microsoft FY2022 10-K</h3>
+              <p>SEC 接收时间：<time datetime="2022-07-28T16:06:19Z">2022-07-28 16:06:19 UTC</time>。</p>
+              <a class="trace-link" href="https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm">查看 SEC 原始文件 ↗</a>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">2</span><span>解析结果</span></div>
+              <h3><code>ITEM 1A. RISK FACTORS</code></h3>
+              <p class="trace-mapping">规范化为 <strong>Risk Factors</strong> · <code>item_1a</code></p>
+              <blockquote>“Our operations and financial results are subject to various risks and uncertainties, including those described below…”</blockquote>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">3</span><span>质量门槛</span></div>
+              <h3><span class="status-pill status-pass">正常 · 纳入</span></h3>
+              <p><strong>10,344</strong> 词 · <strong>70,310</strong> 字符 · 未被排除出段落级特征。</p>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">4</span><span>特征输出</span></div>
+              <h3>金融词典特征</h3>
+              <dl class="feature-output">
+                <div><dt>负面词</dt><dd>459 · 4.44%</dd></div>
+                <div><dt>不确定词</dt><dd>332 · 3.21%</dd></div>
+                <div><dt>正面词</dt><dd>112</dd></div>
+                <div><dt>诉讼词</dt><dd>198</dd></div>
+              </dl>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">5</span><span>时间切分</span></div>
+              <h3><span class="status-pill status-test">2022 测试集</span></h3>
+              <p>事件日 <time datetime="2022-07-28">2022-07-28</time>；实现波动率标签窗口为 <strong>2022-07-29 至 2022-08-25</strong>。</p>
+              <p class="trace-detail">训练 2016–2020 · 验证 2021 · 测试 2022 · 20 日 embargo</p>
+            </li>
+          </ol>
+          <details class="trace-details">
+            <summary>查看记录标识与完整性哈希</summary>
+            <dl class="artifact-kv-grid">
+              <div><dt>Document ID</dt><dd><code>sec:0000789019:0001564590-22-026876:msft-10k_20220630.htm</code></dd></div>
+              <div><dt>解析器版本</dt><dd><code>sec-10k-section-parser-v0</code></dd></div>
+              <div><dt>原始文件 SHA-256</dt><dd><code>d8c69513cd820ecdfa3b22decf2672591ced88996188c218d3ffa1439b6b528f</code></dd></div>
+              <div><dt>段落 SHA-256</dt><dd><code>b9fd4b02912605455cb3af934ee6b68001a8abfc44bf999310069f5788b436c3</code></dd></div>
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="artifact-explorer">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">探索一组产物</p>
+            <h2>查看一条预测背后的证据</h2>
+            <p>在年报、预测、模型和审计记录之间切换。以下数值来自已发布的 v4 运行，并非为网页编造的演示数据。</p>
+          </div>
+          <div class="artifact-explorer">
+            <div class="artifact-tabs" role="tablist" aria-label="产物记录类型">
+              <button class="artifact-tab is-active" id="tab-filing" type="button" role="tab" aria-selected="true" aria-controls="panel-filing" tabindex="0" data-artifact-tab="panel-filing">年报</button>
+              <button class="artifact-tab" id="tab-prediction" type="button" role="tab" aria-selected="false" aria-controls="panel-prediction" tabindex="-1" data-artifact-tab="panel-prediction">预测</button>
+              <button class="artifact-tab" id="tab-model" type="button" role="tab" aria-selected="false" aria-controls="panel-model" tabindex="-1" data-artifact-tab="panel-model">模型</button>
+              <button class="artifact-tab" id="tab-audit" type="button" role="tab" aria-selected="false" aria-controls="panel-audit" tabindex="-1" data-artifact-tab="panel-audit">审计</button>
+            </div>
+            <div class="artifact-panel is-active" id="panel-filing" role="tabpanel" aria-labelledby="tab-filing" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Filing manifest</span><h3>MSFT · FY2022 10-K</h3></div>
+                <span class="status-pill status-pass">已解析</span>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>来源</dt><dd>SEC EDGAR</dd></div>
+                <div><dt>接收时间</dt><dd>2022-07-28 16:06:19 UTC</dd></div>
+                <div><dt>段落</dt><dd><code>item_1a</code> · Risk Factors</dd></div>
+                <div><dt>使用策略</dt><dd><code>include</code></dd></div>
+              </dl>
+            </div>
+            <div class="artifact-panel" id="panel-prediction" role="tabpanel" aria-labelledby="tab-prediction" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Prediction record</span><h3>未来 20 日实现波动率</h3></div>
+                <span class="status-pill status-test">测试观测</span>
+              </div>
+              <div class="prediction-comparison" aria-label="预测与实际 20 日波动率">
+                <div><span>预测值</span><strong>0.01502</strong></div>
+                <div><span>实际值</span><strong>0.01377</strong></div>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>标签窗口</dt><dd>2022-07-29 → 2022-08-25</dd></div>
+                <div><dt>标签质量</dt><dd><code>complete</code></dd></div>
+                <div class="is-wide"><dt>Model ID</dt><dd><code>ridge::realized_volatility_1_20::train_2016_2020__val_2021_2021__test_2022_2022</code></dd></div>
+              </dl>
+              <p class="artifact-caution">这条观测仅用于展示记录关联和时间对齐，不能单独验证模型准确性。</p>
+            </div>
+            <div class="artifact-panel" id="panel-model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Model manifest</span><h3>综合文本 Ridge</h3></div>
+                <span class="status-pill status-pass">工作区干净</span>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>配置</dt><dd><code>alpha=10.0</code> · standard scaler</dd></div>
+                <div><dt>特征数</dt><dd>395</dd></div>
+                <div><dt>观测数</dt><dd>训练 208 · 验证 45 · 测试 50</dd></div>
+                <div><dt>随机种子</dt><dd><code>42</code></dd></div>
+                <div class="is-wide"><dt>代码状态</dt><dd><a href="https://github.com/uiclxh/financial-10k-text-agent/commit/4d94dcf59e8f09ccd5b23e2902ec342e8c029126"><code>4d94dcf59e8f09ccd5b23e2902ec342e8c029126</code> ↗</a></dd></div>
+              </dl>
+              <a class="panel-source-link" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/model_manifest.json">查看已发布模型清单 ↗</a>
+            </div>
+            <div class="artifact-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Audit report</span><h3>数据泄漏控制与数据边界</h3></div>
+                <span class="status-pill status-warning">范围警告</span>
+              </div>
+              <ul class="audit-check-list">
+                <li><span class="audit-marker is-pass">通过</span><div><strong>特征前视</strong><p>预测时间之后生成的特征记录为 0。</p></div></li>
+                <li><span class="audit-marker is-pass">通过</span><div><strong>TF-IDF 拟合范围</strong><p>违反仅在训练窗口拟合的清单为 0。</p></div></li>
+                <li><span class="audit-marker is-pass">通过</span><div><strong>模型选择</strong><p>使用非验证集指标选模的调参日志为 0。</p></div></li>
+                <li><span class="audit-marker is-warning">警告</span><div><strong>市场数据边界</strong><p>FMP/Yahoo 混合来源使本项目属于应用级试验，而不是等价于 CRSP/WRDS 的正式复现。</p></div></li>
+              </ul>
+              <a class="panel-source-link" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json">查看已发布审计报告 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="section muted"><div class="container split-section equal-cards"><article class="finding-card"><p class="eyebrow">预注册主结果</p><h2>综合文本 Ridge</h2><p><code>realized_volatility_1_20</code>, 用 ALL_SPLITS Rank IC 评价。</p><div class="result-grid"><div><span class="result-label">Rank IC</span><strong class="result-number">0.2395</strong></div><div><span class="result-label">原始 p 值</span><strong class="result-number">0.00067</strong></div></div><p>支持正向探索性波动率排序证据。</p></article><article class="exploratory-card"><p class="eyebrow">最佳探索性观察结果</p><h2>仅 TF-IDF/SVD 的 Ridge</h2><p>最强的模型比较观察结果，不是预注册主结论。</p><div class="result-grid"><div><span class="result-label">Rank IC</span><strong class="result-number">0.3668</strong></div><div><span class="result-label">NW t-stat</span><strong class="result-number">5.4055</strong></div></div><p>RMSE <code>0.00992</code>.</p></article></div></section>
       <section class="section" id="ablation"><div class="container"><div class="section-header"><p class="eyebrow">特征消融</p><h2>原始与行业中性 Rank IC</h2><p>在 split 内行业去均值后，文本表示仍保留正向排序诊断。</p></div><div class="ablation-chart" aria-label="Feature ablation Rank IC chart"><div class="chart-legend"><span class="legend-raw">原始 Rank IC</span><span class="legend-neutral">行业中性 Rank IC</span></div><div class="ablation-row"><strong>仅 TF-IDF/SVD</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 100%"></span><span class="bar-neutral" style="--bar-width: 93%"></span></div><code>0.3668 / 0.3416</code></div><div class="ablation-row"><strong>行业 + 文本</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 90%"></span><span class="bar-neutral" style="--bar-width: 89%"></span></div><code>0.3296 / 0.3251</code></div><div class="ablation-row"><strong>仅行业</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 80%"></span><span class="bar-neutral" style="--bar-width: 0%"></span></div><code>0.2924 / 0.0000</code></div><div class="ablation-row"><strong>仅词典</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 61%"></span><span class="bar-neutral" style="--bar-width: 67%"></span></div><code>0.2244 / 0.2465</code></div><div class="ablation-row"><strong>综合文本</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 65%"></span><span class="bar-neutral" style="--bar-width: 55%"></span></div><code>0.2395 / 0.2023</code></div></div><div class="table-wrap chart-fallback"><table><thead><tr><th>特征集</th><th>估计器</th><th>Rank IC</th><th>行业中性 Rank IC</th><th>RMSE</th></tr></thead><tbody><tr><td>仅 TF-IDF/SVD</td><td>Ridge</td><td class="numeric">0.3668</td><td class="numeric">0.3416</td><td class="numeric">0.00992</td></tr><tr><td>行业 + 文本</td><td>Ridge</td><td class="numeric">0.3296</td><td class="numeric">0.3251</td><td class="numeric">0.01076</td></tr><tr><td>仅行业</td><td>Industry mean</td><td class="numeric">0.2924</td><td class="numeric">0.0000</td><td class="numeric">0.00913</td></tr><tr><td>仅词典</td><td>Ridge</td><td class="numeric">0.2244</td><td class="numeric">0.2465</td><td class="numeric">0.00984</td></tr><tr><td>综合文本</td><td>Ridge</td><td class="numeric">0.2395</td><td class="numeric">0.2023</td><td class="numeric">0.01932</td></tr></tbody></table></div></div></section>
-      <section class="section muted" id="bootstrap"><div class="container"><div class="section-header"><p class="eyebrow">Bootstrap inference</p><h2>主 Rank IC 置信区间</h2><p>使用 2,000 次确定性重抽样；由于只有四个样本外 split 簇，split bootstrap 结论不充分。</p></div><div class="table-wrap"><table><thead><tr><th>估计量</th><th>方法</th><th>点估计</th><th>95% CI</th><th>p-value</th></tr></thead><tbody><tr><td>原始 Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2395</td><td>[-0.0050, 0.4841]</td><td class="numeric">0.111</td></tr><tr><td>原始 Rank IC</td><td>事件日 bootstrap</td><td class="numeric">0.2395</td><td>[0.0719, 0.3743]</td><td class="numeric">0.005</td></tr><tr><td>原始 Rank IC</td><td>Ticker 聚类 bootstrap</td><td class="numeric">0.2395</td><td>[0.1091, 0.3522]</td><td class="numeric">0.001</td></tr><tr><td>行业中性 Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2023</td><td>[-0.1157, 0.5202]</td><td class="numeric">0.117</td></tr><tr><td>行业中性 Rank IC</td><td>事件日 bootstrap</td><td class="numeric">0.2023</td><td>[-0.1546, 0.4273]</td><td class="numeric">0.366</td></tr><tr><td>行业中性 Rank IC</td><td>Ticker 聚类 bootstrap</td><td class="numeric">0.2023</td><td>[-0.1787, 0.4181]</td><td class="numeric">0.357</td></tr></tbody></table></div></div></section>
+      <section class="section muted" id="bootstrap">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Bootstrap 推断</p>
+            <h2>主 Rank IC 置信区间</h2>
+            <p>使用 2,000 次确定性重抽样。橙色线表示零；区间跨过零时，在该聚类方式下结论不充分。</p>
+          </div>
+          <div class="ci-chart" role="img" aria-label="原始主 Rank IC 在 split、事件日和 ticker 聚类 bootstrap 下的置信区间。Split 区间跨过零；事件日和 ticker 区间保持为正。">
+            <div class="chart-legend"><span class="legend-interval">95% 置信区间</span><span class="legend-zero">零</span></div>
+            <div class="ci-axis" aria-hidden="true"><span>-0.20</span><span>0</span><span>0.55</span></div>
+            <div class="ci-row">
+              <div><strong>Split</strong><span>4 个样本外簇</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 26%; --ci-width: 65.2%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[-0.0050, 0.4841]</code>
+            </div>
+            <div class="ci-row">
+              <div><strong>事件日</strong><span>事件日聚类</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 36.3%; --ci-width: 40.3%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[0.0719, 0.3743]</code>
+            </div>
+            <div class="ci-row">
+              <div><strong>Ticker</strong><span>公司聚类</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 41.2%; --ci-width: 32.4%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[0.1091, 0.3522]</code>
+            </div>
+          </div>
+          <p class="section-note"><strong>诚实解读：</strong>原始主信号在事件日和 ticker 聚类下保持为正，但 split bootstrap 只有四个样本外簇，因此结论不充分。</p>
+          <div class="table-wrap chart-fallback"><table><thead><tr><th>估计量</th><th>方法</th><th>点估计</th><th>95% CI</th><th>p-value</th></tr></thead><tbody><tr><td>原始 Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2395</td><td>[-0.0050, 0.4841]</td><td class="numeric">0.111</td></tr><tr><td>原始 Rank IC</td><td>事件日 bootstrap</td><td class="numeric">0.2395</td><td>[0.0719, 0.3743]</td><td class="numeric">0.005</td></tr><tr><td>原始 Rank IC</td><td>Ticker 聚类 bootstrap</td><td class="numeric">0.2395</td><td>[0.1091, 0.3522]</td><td class="numeric">0.001</td></tr><tr><td>行业中性 Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2023</td><td>[-0.1157, 0.5202]</td><td class="numeric">0.117</td></tr><tr><td>行业中性 Rank IC</td><td>事件日 bootstrap</td><td class="numeric">0.2023</td><td>[-0.1546, 0.4273]</td><td class="numeric">0.366</td></tr><tr><td>行业中性 Rank IC</td><td>Ticker 聚类 bootstrap</td><td class="numeric">0.2023</td><td>[-0.1787, 0.4181]</td><td class="numeric">0.357</td></tr></tbody></table></div>
+        </div>
+      </section>
       <section class="section" id="coverage"><div class="container split-section equal-cards"><div class="boundary-box"><h2>覆盖率与控制</h2><p>原始标签覆盖率为 49.6%，合格样本外覆盖率为 100%，模型预期预测覆盖率为 98.546%，主预测 / 主组合覆盖率为 100%。</p></div><div class="boundary-box"><h2>数据边界</h2><p>本公开数据实验使用 FMP/Yahoo 混合市场数据和应用级市值估计，不是 CRSP/WRDS 等价的无幸存者偏差复现。</p></div></div></section><section class="section muted"><div class="container"><div class="section-header"><p class="eyebrow">代表性证据文件</p><h2>查看公开文件</h2></div><div class="artifact-grid"><a class="artifact-card" aria-label="因子卡片 - 最快结果摘要" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/factor_card.md"><span>因子卡片</span><span>最快结果摘要</span></a><a class="artifact-card" aria-label="实证报告 - 完整文字报告" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/empirical_report.md"><span>实证报告</span><span>完整文字报告</span></a><a class="artifact-card" aria-label="特征消融 - 文本与行业对比" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/feature_ablation_summary.json"><span>特征消融</span><span>文本与行业对比</span></a><a class="artifact-card" aria-label="审计报告 - 覆盖率与警告" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json"><span>审计报告</span><span>覆盖率与警告</span></a><a class="artifact-card" aria-label="多重检验 - 规格族" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/multiple_testing_report.json"><span>多重检验</span><span>规格族</span></a><a class="artifact-card" aria-label="Parser 复核 - section 质量附录" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/parser_manual_review_appendix.md"><span>Parser 复核</span><span>section 质量附录</span></a></div></div></section>
       <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">可复现性</p><h2>在本地运行公开代码</h2></div><div class="code-card"><div class="code-toolbar"><span>Shell</span><button class="copy-button" type="button" data-copy-target="run-code">复制</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
 cd financial-10k-text-agent

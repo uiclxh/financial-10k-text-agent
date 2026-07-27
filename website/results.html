@@ -31,7 +31,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.html">Financial 10-K Text Agent</a>
-        <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
           <a href="index.html">Overview</a>
           <a href="results.html" aria-current="page">Results</a>
           <a href="methods.html">Methods & Audit</a>
@@ -52,29 +53,230 @@
           <h1>Results and Artifacts</h1>
           <p class="hero-hook">The strongest evidence is volatility ranking, not stock-return alpha.</p>
           <p class="hero-subtitle">Compact public summary of <code>50_company_public_fmp_alpha_2016_2025_v4</code>.</p>
-          <nav class="page-toc" aria-label="On this page"><a href="#primary-result">Primary result</a><a href="#ablation">Feature ablation</a><a href="#bootstrap">Bootstrap</a><a href="#coverage">Coverage</a><a href="#reproducibility">Reproduce</a></nav>
+          <nav class="page-toc" aria-label="On this page"><a href="#primary-result">Primary result</a><a href="#filing-trace">Trace one filing</a><a href="#artifact-explorer">Explore artifacts</a><a href="#ablation">Feature ablation</a><a href="#bootstrap">Bootstrap</a><a href="#coverage">Coverage</a><a href="#reproducibility">Reproduce</a></nav>
         </div>
       </section>
 
       <section class="section muted" id="primary-result">
         <div class="container">
-          <div class="result-summary-card"><div><p class="eyebrow">Preregistered primary prediction</p><h2>Ridge Rank IC = 0.2395</h2><p>Positive out-of-sample ranking information for future 20-day realized volatility; raw p-value <code>0.00067</code>.</p></div><div class="result-claim-box"><span>Claim boundary</span><strong>Exploratory volatility-prediction evidence, not tradable alpha.</strong></div></div>
-          <div class="claim-pair result-claim-pair"><article class="claim-card claim-positive"><span>Primary prediction</span><strong>Rank IC 0.2395</strong><p>Positive and fully covered across the preregistered prediction specification.</p></article><article class="claim-card claim-negative"><span>Primary portfolio</span><strong>Sharpe -0.8539</strong><p>Raw p-value <code>0.1147</code>; formal tradable alpha is not established.</p></article></div>
+          <div class="result-summary-card">
+            <div>
+              <p class="eyebrow">Preregistered primary prediction</p>
+              <h2>Ridge Rank IC = 0.2395</h2>
+              <p>Positive out-of-sample ranking information for future 20-day realized volatility; raw p-value <code>0.00067</code>.</p>
+            </div>
+            <div class="result-claim-box">
+              <span>Correct interpretation</span>
+              <strong>Firms predicted to be more volatile tended to rank as more volatile. This is not a return or trading claim.</strong>
+            </div>
+          </div>
+          <div class="claim-pair result-claim-pair">
+            <article class="claim-card claim-positive"><span>Supported</span><strong>Volatility ranking</strong><p>Positive and fully covered across the preregistered prediction specification.</p></article>
+            <article class="claim-card claim-negative"><span>Not established</span><strong>Tradable alpha</strong><p>Primary portfolio Sharpe <code>-0.8539</code>, raw p-value <code>0.1147</code>.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section metric-explainer-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Plain-language interpretation</p>
+            <h2>What Rank IC Does — and Does Not — Mean</h2>
+            <p>Rank IC measures ordering, so it answers a risk-ranking question rather than an investment-return question.</p>
+          </div>
+          <div class="interpretation-grid">
+            <article class="interpretation-card">
+              <span>What it measures</span>
+              <strong>Agreement between two rankings</strong>
+              <p>The model ranks firms by predicted future volatility; Rank IC compares that order with realized volatility.</p>
+            </article>
+            <article class="interpretation-card">
+              <span>What positive means</span>
+              <strong>Higher predicted risk usually ranked higher later</strong>
+              <p>A positive value indicates useful ordering information in this fixed panel, not perfect point forecasts.</p>
+            </article>
+            <article class="interpretation-card is-caution">
+              <span>What it cannot establish</span>
+              <strong>Forecast precision, causal effects, or trading profit</strong>
+              <p>Those require separate metrics and stronger data. The preregistered portfolio test did not establish alpha.</p>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="section"><div class="container"><div class="section-header"><p class="eyebrow">Run summary</p><h2>Applied-Grade Public Evidence</h2></div><div class="metric-grid">            <div class="metric-card"><div class="metric-number">500</div><div class="metric-label">SEC 10-K filings</div></div>
-            <div class="metric-card"><div class="metric-number">1,500</div><div class="metric-label">Labels</div></div>
             <div class="metric-card"><div class="metric-number">8,133</div><div class="metric-label">OOS predictions</div></div>
             <div class="metric-card"><div class="metric-number">520,465</div><div class="metric-label">Feature records</div></div>
             <div class="metric-card"><div class="metric-number">594</div><div class="metric-label">Tested specifications</div></div>
             <div class="metric-card"><div class="metric-number">26</div><div class="metric-label">Testing families</div></div>
             <div class="metric-card"><div class="metric-number">100%</div><div class="metric-label">Eligible OOS coverage</div></div>
-            <div class="metric-card"><div class="metric-number">0 / 2</div><div class="metric-label">Audit failures / warnings</div></div></div></div></section>
+            <div class="metric-card proof-card-success"><div class="metric-number">0</div><div class="metric-label">Critical audit failures</div></div>
+            <div class="metric-card proof-card-warning"><div class="metric-number">2</div><div class="metric-label">Disclosed scope warnings</div></div></div></div></section>
+
+      <section class="section muted" id="filing-trace">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">One real record, end to end</p>
+            <h2>Trace a 10-K Through the Pipeline</h2>
+            <p>This MSFT FY2022 example connects the original SEC filing to parsed text, quality controls, text features, and a leakage-aware test label.</p>
+          </div>
+          <div class="trace-provenance">
+            <span class="evidence-chip">Real v4 record</span>
+            <span>Microsoft Corporation · FY2022 · SEC EDGAR</span>
+            <span>Excerpt shortened for display</span>
+          </div>
+          <ol class="filing-trace" aria-label="MSFT FY2022 10-K processing trace">
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">1</span><span>Source filing</span></div>
+              <h3>Microsoft FY2022 10-K</h3>
+              <p>Accepted <time datetime="2022-07-28T16:06:19Z">28 Jul 2022, 16:06:19 UTC</time>.</p>
+              <a class="trace-link" href="https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm">Open the SEC filing ↗</a>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">2</span><span>Parser output</span></div>
+              <h3><code>ITEM 1A. RISK FACTORS</code></h3>
+              <p class="trace-mapping">Normalized to <strong>Risk Factors</strong> · <code>item_1a</code></p>
+              <blockquote>“Our operations and financial results are subject to various risks and uncertainties, including those described below…”</blockquote>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">3</span><span>Quality gate</span></div>
+              <h3><span class="status-pill status-pass">OK · included</span></h3>
+              <p><strong>10,344</strong> words · <strong>70,310</strong> characters · not excluded from section-level features.</p>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">4</span><span>Feature output</span></div>
+              <h3>Dictionary features</h3>
+              <dl class="feature-output">
+                <div><dt>Negative</dt><dd>459 · 4.44%</dd></div>
+                <div><dt>Uncertainty</dt><dd>332 · 3.21%</dd></div>
+                <div><dt>Positive</dt><dd>112</dd></div>
+                <div><dt>Litigious</dt><dd>198</dd></div>
+              </dl>
+            </li>
+            <li class="trace-step">
+              <div class="trace-step-heading"><span class="step-index">5</span><span>Temporal split</span></div>
+              <h3><span class="status-pill status-test">2022 test set</span></h3>
+              <p>Event date <time datetime="2022-07-28">28 Jul 2022</time>; realized-volatility label window <strong>29 Jul–25 Aug 2022</strong>.</p>
+              <p class="trace-detail">Train 2016–2020 · validate 2021 · test 2022 · 20-day embargo</p>
+            </li>
+          </ol>
+          <details class="trace-details">
+            <summary>Inspect record identifiers and integrity hashes</summary>
+            <dl class="artifact-kv-grid">
+              <div><dt>Document ID</dt><dd><code>sec:0000789019:0001564590-22-026876:msft-10k_20220630.htm</code></dd></div>
+              <div><dt>Parser version</dt><dd><code>sec-10k-section-parser-v0</code></dd></div>
+              <div><dt>Source SHA-256</dt><dd><code>d8c69513cd820ecdfa3b22decf2672591ced88996188c218d3ffa1439b6b528f</code></dd></div>
+              <div><dt>Section SHA-256</dt><dd><code>b9fd4b02912605455cb3af934ee6b68001a8abfc44bf999310069f5788b436c3</code></dd></div>
+            </dl>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="artifact-explorer">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Explore an artifact</p>
+            <h2>Follow the Evidence Behind One Prediction</h2>
+            <p>Switch between the filing, prediction, model, and audit records. Values below come from the published v4 run rather than a fabricated demo.</p>
+          </div>
+          <div class="artifact-explorer">
+            <div class="artifact-tabs" role="tablist" aria-label="Artifact record types">
+              <button class="artifact-tab is-active" id="tab-filing" type="button" role="tab" aria-selected="true" aria-controls="panel-filing" tabindex="0" data-artifact-tab="panel-filing">Filing</button>
+              <button class="artifact-tab" id="tab-prediction" type="button" role="tab" aria-selected="false" aria-controls="panel-prediction" tabindex="-1" data-artifact-tab="panel-prediction">Prediction</button>
+              <button class="artifact-tab" id="tab-model" type="button" role="tab" aria-selected="false" aria-controls="panel-model" tabindex="-1" data-artifact-tab="panel-model">Model</button>
+              <button class="artifact-tab" id="tab-audit" type="button" role="tab" aria-selected="false" aria-controls="panel-audit" tabindex="-1" data-artifact-tab="panel-audit">Audit</button>
+            </div>
+            <div class="artifact-panel is-active" id="panel-filing" role="tabpanel" aria-labelledby="tab-filing" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Filing manifest</span><h3>MSFT · FY2022 10-K</h3></div>
+                <span class="status-pill status-pass">parsed</span>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>Source</dt><dd>SEC EDGAR</dd></div>
+                <div><dt>Accepted</dt><dd>2022-07-28 16:06:19 UTC</dd></div>
+                <div><dt>Section</dt><dd><code>item_1a</code> · Risk Factors</dd></div>
+                <div><dt>Usage policy</dt><dd><code>include</code></dd></div>
+              </dl>
+            </div>
+            <div class="artifact-panel" id="panel-prediction" role="tabpanel" aria-labelledby="tab-prediction" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Prediction record</span><h3>20-day realized volatility</h3></div>
+                <span class="status-pill status-test">test observation</span>
+              </div>
+              <div class="prediction-comparison" aria-label="Predicted and realized 20-day volatility">
+                <div><span>Predicted</span><strong>0.01502</strong></div>
+                <div><span>Realized</span><strong>0.01377</strong></div>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>Label window</dt><dd>2022-07-29 → 2022-08-25</dd></div>
+                <div><dt>Label quality</dt><dd><code>complete</code></dd></div>
+                <div class="is-wide"><dt>Model ID</dt><dd><code>ridge::realized_volatility_1_20::train_2016_2020__val_2021_2021__test_2022_2022</code></dd></div>
+              </dl>
+              <p class="artifact-caution">This single observation demonstrates record linkage and time alignment; it does not validate model accuracy.</p>
+            </div>
+            <div class="artifact-panel" id="panel-model" role="tabpanel" aria-labelledby="tab-model" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Model manifest</span><h3>Combined-text Ridge</h3></div>
+                <span class="status-pill status-pass">clean worktree</span>
+              </div>
+              <dl class="artifact-kv-grid">
+                <div><dt>Configuration</dt><dd><code>alpha=10.0</code> · standard scaler</dd></div>
+                <div><dt>Feature count</dt><dd>395</dd></div>
+                <div><dt>Observations</dt><dd>208 train · 45 validation · 50 test</dd></div>
+                <div><dt>Seed</dt><dd><code>42</code></dd></div>
+                <div class="is-wide"><dt>Code state</dt><dd><a href="https://github.com/uiclxh/financial-10k-text-agent/commit/4d94dcf59e8f09ccd5b23e2902ec342e8c029126"><code>4d94dcf59e8f09ccd5b23e2902ec342e8c029126</code> ↗</a></dd></div>
+              </dl>
+              <a class="panel-source-link" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/model_manifest.json">Inspect the published model manifest ↗</a>
+            </div>
+            <div class="artifact-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" tabindex="0">
+              <div class="artifact-panel-heading">
+                <div><span class="artifact-type">Audit report</span><h3>Leakage controls and data boundary</h3></div>
+                <span class="status-pill status-warning">scope warning</span>
+              </div>
+              <ul class="audit-check-list">
+                <li><span class="audit-marker is-pass">Pass</span><div><strong>Feature look-ahead</strong><p>0 records occur after prediction time.</p></div></li>
+                <li><span class="audit-marker is-pass">Pass</span><div><strong>TF-IDF fit scope</strong><p>0 manifests violate train-window-only fitting.</p></div></li>
+                <li><span class="audit-marker is-pass">Pass</span><div><strong>Model selection</strong><p>0 tuning logs select on a non-validation metric.</p></div></li>
+                <li><span class="audit-marker is-warning">Warn</span><div><strong>Market-data boundary</strong><p>Mixed FMP/Yahoo sources make this an applied-grade pilot, not a CRSP/WRDS-equivalent replication.</p></div></li>
+              </ul>
+              <a class="panel-source-link" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json">Inspect the published audit report ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="section muted"><div class="container split-section equal-cards"><article class="finding-card"><p class="eyebrow">Preregistered primary</p><h2>Combined-Text Ridge</h2><p><code>realized_volatility_1_20</code>, evaluated by ALL_SPLITS Rank IC.</p><div class="result-grid"><div><span class="result-label">Rank IC</span><strong class="result-number">0.2395</strong></div><div><span class="result-label">Raw p-value</span><strong class="result-number">0.00067</strong></div></div><p>Supports positive exploratory volatility-ranking evidence.</p></article><article class="exploratory-card"><p class="eyebrow">Best observed exploratory result</p><h2>TF-IDF/SVD-Only Ridge</h2><p>The strongest observed model-comparison result, not the preregistered primary claim.</p><div class="result-grid"><div><span class="result-label">Rank IC</span><strong class="result-number">0.3668</strong></div><div><span class="result-label">NW t-stat</span><strong class="result-number">5.4055</strong></div></div><p>RMSE <code>0.00992</code>.</p></article></div></section>
       <section class="section" id="ablation"><div class="container"><div class="section-header"><p class="eyebrow">Feature ablation</p><h2>Raw vs Industry-Neutral Rank IC</h2><p>Text representations retain positive ranking diagnostics after within-split industry demeaning.</p></div><div class="ablation-chart" aria-label="Feature ablation Rank IC chart"><div class="chart-legend"><span class="legend-raw">Raw Rank IC</span><span class="legend-neutral">Industry-neutral Rank IC</span></div><div class="ablation-row"><strong>TF-IDF/SVD only</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 100%"></span><span class="bar-neutral" style="--bar-width: 93%"></span></div><code>0.3668 / 0.3416</code></div><div class="ablation-row"><strong>Industry + text</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 90%"></span><span class="bar-neutral" style="--bar-width: 89%"></span></div><code>0.3296 / 0.3251</code></div><div class="ablation-row"><strong>Industry only</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 80%"></span><span class="bar-neutral" style="--bar-width: 0%"></span></div><code>0.2924 / 0.0000</code></div><div class="ablation-row"><strong>Dictionary only</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 61%"></span><span class="bar-neutral" style="--bar-width: 67%"></span></div><code>0.2244 / 0.2465</code></div><div class="ablation-row"><strong>Combined text</strong><div class="paired-bars"><span class="bar-raw" style="--bar-width: 65%"></span><span class="bar-neutral" style="--bar-width: 55%"></span></div><code>0.2395 / 0.2023</code></div></div><div class="table-wrap chart-fallback"><table><thead><tr><th>Feature set</th><th>Estimator</th><th>Rank IC</th><th>Industry-neutral Rank IC</th><th>RMSE</th></tr></thead><tbody><tr><td>TF-IDF/SVD only</td><td>Ridge</td><td class="numeric">0.3668</td><td class="numeric">0.3416</td><td class="numeric">0.00992</td></tr><tr><td>Industry + text</td><td>Ridge</td><td class="numeric">0.3296</td><td class="numeric">0.3251</td><td class="numeric">0.01076</td></tr><tr><td>Industry only</td><td>Industry mean</td><td class="numeric">0.2924</td><td class="numeric">0.0000</td><td class="numeric">0.00913</td></tr><tr><td>Dictionary only</td><td>Ridge</td><td class="numeric">0.2244</td><td class="numeric">0.2465</td><td class="numeric">0.00984</td></tr><tr><td>Combined text</td><td>Ridge</td><td class="numeric">0.2395</td><td class="numeric">0.2023</td><td class="numeric">0.01932</td></tr></tbody></table></div></div></section>
-      <section class="section muted" id="bootstrap"><div class="container"><div class="section-header"><p class="eyebrow">Bootstrap inference</p><h2>Primary Rank IC Confidence Intervals</h2><p>Two thousand deterministic resamples. Split bootstrap is inconclusive because there are only four OOS split clusters.</p></div><div class="table-wrap"><table><thead><tr><th>Estimand</th><th>Method</th><th>Point</th><th>95% CI</th><th>p-value</th></tr></thead><tbody><tr><td>Raw Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2395</td><td>[-0.0050, 0.4841]</td><td class="numeric">0.111</td></tr><tr><td>Raw Rank IC</td><td>Event-date bootstrap</td><td class="numeric">0.2395</td><td>[0.0719, 0.3743]</td><td class="numeric">0.005</td></tr><tr><td>Raw Rank IC</td><td>Ticker-cluster bootstrap</td><td class="numeric">0.2395</td><td>[0.1091, 0.3522]</td><td class="numeric">0.001</td></tr><tr><td>Industry-neutral Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2023</td><td>[-0.1157, 0.5202]</td><td class="numeric">0.117</td></tr><tr><td>Industry-neutral Rank IC</td><td>Event-date bootstrap</td><td class="numeric">0.2023</td><td>[-0.1546, 0.4273]</td><td class="numeric">0.366</td></tr><tr><td>Industry-neutral Rank IC</td><td>Ticker-cluster bootstrap</td><td class="numeric">0.2023</td><td>[-0.1787, 0.4181]</td><td class="numeric">0.357</td></tr></tbody></table></div></div></section>
+      <section class="section muted" id="bootstrap">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Bootstrap inference</p>
+            <h2>Primary Rank IC Confidence Intervals</h2>
+            <p>Two thousand deterministic resamples. The orange line marks zero; intervals crossing it are inconclusive under that clustering choice.</p>
+          </div>
+          <div class="ci-chart" role="img" aria-label="Raw primary Rank IC confidence intervals under split, event-date, and ticker-cluster bootstrap. The split interval crosses zero; event-date and ticker intervals remain positive.">
+            <div class="chart-legend"><span class="legend-interval">95% confidence interval</span><span class="legend-zero">Zero</span></div>
+            <div class="ci-axis" aria-hidden="true"><span>-0.20</span><span>0</span><span>0.55</span></div>
+            <div class="ci-row">
+              <div><strong>Split</strong><span>4 OOS clusters</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 26%; --ci-width: 65.2%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[-0.0050, 0.4841]</code>
+            </div>
+            <div class="ci-row">
+              <div><strong>Event date</strong><span>event clusters</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 36.3%; --ci-width: 40.3%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[0.0719, 0.3743]</code>
+            </div>
+            <div class="ci-row">
+              <div><strong>Ticker</strong><span>company clusters</span></div>
+              <div class="ci-track"><span class="zero-line"></span><span class="ci-interval" style="--ci-left: 41.2%; --ci-width: 32.4%"></span><span class="ci-point" style="--point-left: 58.6%"></span></div>
+              <code>[0.1091, 0.3522]</code>
+            </div>
+          </div>
+          <p class="section-note"><strong>Honest read:</strong> the raw primary signal is positive under event-date and ticker clustering, but split bootstrap is inconclusive because only four OOS split clusters are available.</p>
+          <div class="table-wrap chart-fallback"><table><thead><tr><th>Estimand</th><th>Method</th><th>Point</th><th>95% CI</th><th>p-value</th></tr></thead><tbody><tr><td>Raw Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2395</td><td>[-0.0050, 0.4841]</td><td class="numeric">0.111</td></tr><tr><td>Raw Rank IC</td><td>Event-date bootstrap</td><td class="numeric">0.2395</td><td>[0.0719, 0.3743]</td><td class="numeric">0.005</td></tr><tr><td>Raw Rank IC</td><td>Ticker-cluster bootstrap</td><td class="numeric">0.2395</td><td>[0.1091, 0.3522]</td><td class="numeric">0.001</td></tr><tr><td>Industry-neutral Rank IC</td><td>Split bootstrap</td><td class="numeric">0.2023</td><td>[-0.1157, 0.5202]</td><td class="numeric">0.117</td></tr><tr><td>Industry-neutral Rank IC</td><td>Event-date bootstrap</td><td class="numeric">0.2023</td><td>[-0.1546, 0.4273]</td><td class="numeric">0.366</td></tr><tr><td>Industry-neutral Rank IC</td><td>Ticker-cluster bootstrap</td><td class="numeric">0.2023</td><td>[-0.1787, 0.4181]</td><td class="numeric">0.357</td></tr></tbody></table></div>
+        </div>
+      </section>
       <section class="section" id="coverage"><div class="container split-section equal-cards"><div class="boundary-box"><h2>Coverage and Controls</h2><p>Raw label coverage is 49.6%, eligible OOS coverage is 100%, model-expected prediction coverage is 98.546%, and primary prediction / portfolio coverage is 100%.</p></div><div class="boundary-box"><h2>Data Boundary</h2><p>This public-source experiment uses mixed FMP/Yahoo market data and applied-grade market-cap estimates. It is not a CRSP/WRDS-equivalent survivorship-free replication.</p></div></div></section><section class="section muted"><div class="container"><div class="section-header"><p class="eyebrow">Representative evidence files</p><h2>Inspect the Public Artifacts</h2></div><div class="artifact-grid"><a class="artifact-card" aria-label="Factor Card - fastest result summary" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/factor_card.md"><span>Factor Card</span><span>fastest result summary</span></a><a class="artifact-card" aria-label="Empirical Report - full narrative report" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/empirical_report.md"><span>Empirical Report</span><span>full narrative report</span></a><a class="artifact-card" aria-label="Feature Ablation - text versus industry" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/feature_ablation_summary.json"><span>Feature Ablation</span><span>text versus industry</span></a><a class="artifact-card" aria-label="Audit Report - coverage and warnings" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json"><span>Audit Report</span><span>coverage and warnings</span></a><a class="artifact-card" aria-label="Multiple Testing - specification families" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/multiple_testing_report.json"><span>Multiple Testing</span><span>specification families</span></a><a class="artifact-card" aria-label="Parser Review - section quality appendix" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/parser_manual_review_appendix.md"><span>Parser Review</span><span>section quality appendix</span></a></div></div></section>
       <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">Reproducibility</p><h2>Run the Public Code Locally</h2></div><div class="code-card"><div class="code-toolbar"><span>Shell</span><button class="copy-button" type="button" data-copy-target="run-code">Copy</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
 cd financial-10k-text-agent

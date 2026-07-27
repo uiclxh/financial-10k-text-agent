@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Financial 10-K Text Agent</title>
-    <meta name="description" content="An auditable SEC 10-K text pipeline for out-of-sample volatility-ranking research.">
+    <title>Auditable Financial NLP Research | Financial 10-K Text Agent</title>
+    <meta name="description" content="An auditable financial NLP research pipeline testing whether SEC 10-K disclosures contain out-of-sample information about future volatility.">
     <meta name="author" content="Xihang Lin">
     <link rel="canonical" href="https://www.filingfactor.tech">
     <link rel="alternate" hreflang="en" href="https://www.filingfactor.tech/index.html">
     <link rel="alternate" hreflang="zh-CN" href="https://www.filingfactor.tech/index.zh-CN.html">
     <link rel="alternate" hreflang="x-default" href="https://www.filingfactor.tech/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Financial 10-K Text Agent">
-    <meta property="og:description" content="An auditable SEC 10-K text pipeline for out-of-sample volatility-ranking research.">
+    <meta property="og:title" content="Auditable Financial NLP Research | Financial 10-K Text Agent">
+    <meta property="og:description" content="An auditable financial NLP research pipeline testing whether SEC 10-K disclosures contain out-of-sample information about future volatility.">
     <meta property="og:url" content="https://www.filingfactor.tech">
     <meta property="og:image" content="https://www.filingfactor.tech/assets/og-card.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Financial 10-K Text Agent">
-    <meta name="twitter:description" content="An auditable SEC 10-K text pipeline for out-of-sample volatility-ranking research.">
+    <meta name="twitter:title" content="Auditable Financial NLP Research | Financial 10-K Text Agent">
+    <meta name="twitter:description" content="An auditable financial NLP research pipeline testing whether SEC 10-K disclosures contain out-of-sample information about future volatility.">
     <meta name="twitter:image" content="https://www.filingfactor.tech/assets/og-card.png">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/styles.css">
@@ -31,7 +31,8 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="index.html">Financial 10-K Text Agent</a>
-        <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span><span>Menu</span></button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
           <a href="index.html" aria-current="page">Overview</a>
           <a href="results.html">Results</a>
           <a href="methods.html">Methods & Audit</a>
@@ -50,42 +51,101 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <span class="badge">Applied financial NLP · v4 evidence</span>
+              <span class="badge">Auditable financial NLP research · v4 evidence</span>
               <h1>Financial 10-K Text Agent</h1>
               <p class="hero-hook">10-K text ranks future volatility — but does not prove tradable alpha.</p>
-              <p class="hero-subtitle">An auditable financial NLP pipeline for testing whether SEC 10-K disclosures contain out-of-sample information about future 20-day realized volatility.</p>
+              <p class="hero-subtitle">I designed and built an end-to-end research pipeline to test whether SEC 10-K disclosures contain out-of-sample information about future 20-day realized volatility.</p>
               <div class="hero-cta" aria-label="Primary project actions">
-                <a class="btn btn-primary" href="results.html">View Results</a>
+                <a class="btn btn-primary" href="#sixty-seconds">Understand in 60 Seconds</a>
+                <a class="btn btn-secondary" href="results.html">View Results</a>
                 <a class="btn btn-secondary" href="methods.html">Read Methods</a>
-                <a class="btn btn-secondary" href="https://github.com/uiclxh/financial-10k-text-agent">Open GitHub</a>
               </div>
             </div>
             <aside class="claim-boundary-card" aria-label="Main takeaway">
-              <p class="eyebrow">30-second summary</p>
+              <p class="eyebrow">30-second takeaway</p>
               <h2>Prediction evidence, not a trading claim</h2>
-              <p>The v4 package tests whether 500 SEC 10-K filings contain ranking information about future 20-day realized volatility. The primary prediction is positive; the preregistered portfolio test is not.</p>
-              <strong>Not a trading bot. Not a RAG demo.</strong>
+              <p>Across a fixed 50-company panel, the preregistered prediction is positive; the preregistered portfolio test is not.</p>
+              <strong>Supported: volatility ranking. Not established: tradable alpha.</strong>
             </aside>
           </div>
           <div class="hero-kpi-grid" aria-label="v4 core metrics">
             <div class="proof-card"><strong>500</strong><span>SEC 10-K filings</span></div>
-            <div class="proof-card"><strong>8,133</strong><span>OOS predictions</span></div>
             <div class="proof-card"><strong>0.2395</strong><span>Preregistered primary Rank IC</span></div>
-            <div class="proof-card"><strong>0 / 2</strong><span>Audit failures / warnings</span></div>
+            <div class="proof-card proof-card-success"><strong>0</strong><span>Critical audit failures</span></div>
+            <div class="proof-card proof-card-warning"><strong>2</strong><span>Disclosed scope warnings</span></div>
           </div>
-          <p class="metric-note">Best exploratory Rank IC: <code>0.3668</code>, reported separately from the preregistered primary result.</p>
+          <p class="metric-note"><code>8,133</code> OOS predictions. Best exploratory Rank IC: <code>0.3668</code>, reported separately from the preregistered primary result.</p>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section sixty-second-section" id="sixty-seconds">
         <div class="container">
-          <div class="section-header"><p class="eyebrow">Current release</p><h2>50-Company Applied-Grade Package v4</h2><p><code>50_company_public_fmp_alpha_2016_2025_v4</code></p></div>
-          <div class="metric-grid compact">
-            <div class="metric-card"><div class="metric-number">1,500</div><div class="metric-label">Labels</div></div>
-            <div class="metric-card"><div class="metric-number">520k+</div><div class="metric-label">Feature records</div></div>
-            <div class="metric-card"><div class="metric-number">594</div><div class="metric-label">Tested specifications</div></div>
-            <div class="metric-card"><div class="metric-number">100%</div><div class="metric-label">Primary prediction coverage</div></div>
+          <div class="sixty-second-layout">
+            <div class="sixty-second-intro">
+              <p class="eyebrow">For admissions reviewers</p>
+              <h2>The Project in 60 Seconds</h2>
+              <p>Five answers connect the finance question, my contribution, the evidence, and its limits.</p>
+              <a class="text-link" href="#contribution">Inspect my contribution ↓</a>
+            </div>
+            <div class="snapshot-grid">
+              <article class="snapshot-item">
+                <span>01 · Research question</span>
+                <strong>Does 10-K language contain forward-looking risk information?</strong>
+                <p>I test whether filing text ranks companies by future 20-day realized volatility out of sample.</p>
+              </article>
+              <article class="snapshot-item">
+                <span>02 · What I built</span>
+                <strong>An end-to-end, leakage-controlled research workflow</strong>
+                <p>SEC ingestion, section review, forward labels, rolling splits, train-only text features, models, diagnostics, and audit reports.</p>
+              </article>
+              <article class="snapshot-item">
+                <span>03 · Best-supported finding</span>
+                <strong>Preregistered Ridge Rank IC = 0.2395</strong>
+                <p>The fixed 50-company panel shows positive OOS information for volatility ranking.</p>
+              </article>
+              <article class="snapshot-item">
+                <span>04 · What is not established</span>
+                <strong>No evidence of deployable trading alpha</strong>
+                <p>The preregistered portfolio Sharpe is <code>-0.8539</code>; portfolio evidence is diagnostic only.</p>
+              </article>
+              <article class="snapshot-item is-wide">
+                <span>05 · Evidence boundary</span>
+                <strong>Applied-grade public-data pilot, not a CRSP/WRDS-equivalent study</strong>
+                <p>The universe is a fixed active-company panel and market data use a mixed public-source stack. These limits are disclosed rather than hidden.</p>
+              </article>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section class="section evidence-hierarchy-section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">How to read the evidence</p>
+            <h2>Primary Claims Come Before Model Exploration</h2>
+            <p>The specification registry separates the two preregistered tests from robustness checks and exploratory comparisons.</p>
+          </div>
+          <div class="evidence-hierarchy">
+            <article class="evidence-stage is-primary" data-stage="1">
+              <span class="stage-index">1</span>
+              <p class="stage-label">Preregistered</p>
+              <strong>1 prediction + 1 portfolio test</strong>
+              <p>Primary prediction: Rank IC <code>0.2395</code>. Primary portfolio: Sharpe <code>-0.8539</code>.</p>
+            </article>
+            <article class="evidence-stage" data-stage="2">
+              <span class="stage-index">2</span>
+              <p class="stage-label">Diagnostics & exploration</p>
+              <strong>594 specifications across 26 families</strong>
+              <p>Ablations, baselines, neutralization, return targets, and model comparisons are reported separately.</p>
+            </article>
+            <article class="evidence-stage is-boundary" data-stage="3">
+              <span class="stage-index">3</span>
+              <p class="stage-label">Audit boundary</p>
+              <strong>0 critical failures · 2 scope warnings</strong>
+              <p>The warnings disclose public-data and universe limitations; they do not convert exploratory evidence into a formal claim.</p>
+            </article>
+          </div>
+          <p class="release-line">Current release: <code>50_company_public_fmp_alpha_2016_2025_v4</code> · <a href="methods.html#boundary">Read the audit boundary</a></p>
         </div>
       </section>
 
