@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import shutil
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -26,16 +25,10 @@ from reportlab.platypus import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_OUTPUT = (
-    PROJECT_ROOT
-    / "output"
-    / "pdf"
-    / "financial-10k-text-agent-application-brief.pdf"
-)
-APPLICATION_DOCS = PROJECT_ROOT / "docs" / "application_materials"
-WEBSITE_ASSETS = PROJECT_ROOT / "website" / "assets"
+APPLICATION_OUTPUT = PROJECT_ROOT / "application_materials"
 PUBLISHED_PDF_NAME = "financial-10k-text-agent-application-brief.pdf"
 PUBLISHED_ZIP_NAME = "financial-10k-text-agent-application-kit.zip"
+DEFAULT_OUTPUT = APPLICATION_OUTPUT / PUBLISHED_PDF_NAME
 
 NAVY = colors.HexColor("#0F2A43")
 INK = colors.HexColor("#0F172A")
@@ -598,8 +591,8 @@ def build_story() -> list:
             KeepTogether(evidence_table),
             Spacer(1, 7),
             para(
-                "Full editable copy blocks and the evidence map are included in the "
-                "downloadable application kit at filingfactor.tech/application.html.",
+                "Full editable copy blocks, the Chinese usage guide, and the evidence "
+                "map are included in this directory's ZIP archive.",
                 "small",
             ),
         ]
@@ -629,31 +622,26 @@ def build_pdf(output_path: Path) -> Path:
     return output_path
 
 
-def publish_application_kit(source_pdf: Path) -> tuple[Path, Path, Path]:
-    """Copy the final PDF to public locations and build the downloadable ZIP."""
+def build_application_zip(source_pdf: Path) -> Path:
+    """Build the self-contained ZIP inside the private application directory."""
 
-    docs_pdf = APPLICATION_DOCS / PUBLISHED_PDF_NAME
-    website_pdf = WEBSITE_ASSETS / PUBLISHED_PDF_NAME
-    website_zip = WEBSITE_ASSETS / PUBLISHED_ZIP_NAME
-    APPLICATION_DOCS.mkdir(parents=True, exist_ok=True)
-    WEBSITE_ASSETS.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source_pdf, docs_pdf)
-    shutil.copy2(source_pdf, website_pdf)
-
+    APPLICATION_OUTPUT.mkdir(parents=True, exist_ok=True)
+    output_zip = APPLICATION_OUTPUT / PUBLISHED_ZIP_NAME
     kit_files = [
-        APPLICATION_DOCS / "README.md",
-        APPLICATION_DOCS / "application_project_brief.md",
-        APPLICATION_DOCS / "application_copy_blocks.md",
-        APPLICATION_DOCS / "evidence_index.md",
-        docs_pdf,
+        APPLICATION_OUTPUT / "README.md",
+        APPLICATION_OUTPUT / "application_guide.zh-CN.md",
+        APPLICATION_OUTPUT / "application_project_brief.md",
+        APPLICATION_OUTPUT / "application_copy_blocks.md",
+        APPLICATION_OUTPUT / "evidence_index.md",
+        source_pdf,
     ]
     missing = [path for path in kit_files if not path.is_file()]
     if missing:
         raise FileNotFoundError(f"Application-kit source files missing: {missing}")
-    with ZipFile(website_zip, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+    with ZipFile(output_zip, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for path in kit_files:
             archive.write(path, arcname=path.name)
-    return docs_pdf, website_pdf, website_zip
+    return output_zip
 
 
 def main() -> None:
@@ -665,16 +653,15 @@ def main() -> None:
         help=f"Output PDF path (default: {DEFAULT_OUTPUT})",
     )
     parser.add_argument(
-        "--publish",
+        "--package",
         action="store_true",
-        help="Copy the PDF into docs/website and rebuild the downloadable ZIP.",
+        help="Rebuild the self-contained ZIP in application_materials/.",
     )
     args = parser.parse_args()
     result = build_pdf(args.output.resolve())
     print(result)
-    if args.publish:
-        for published_path in publish_application_kit(result):
-            print(published_path)
+    if args.package:
+        print(build_application_zip(result))
 
 
 if __name__ == "__main__":
