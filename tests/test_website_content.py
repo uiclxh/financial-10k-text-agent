@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from zipfile import ZipFile
 
 WEBSITE_DIR = Path("website")
 WORKING_PAPER = Path("docs/working_paper/auditing_predictive_information_in_sec_10k_text.pdf")
@@ -147,6 +148,66 @@ def test_result_pages_have_accessible_artifact_explorer() -> None:
     assert 'tab.setAttribute("aria-selected"' in script
     assert 'event.key === "ArrowRight"' in script
     assert 'event.key === "Home"' in script
+
+
+def test_application_kit_is_complete_and_evidence_bound() -> None:
+    english = (WEBSITE_DIR / "application.html").read_text(encoding="utf-8")
+    chinese = (WEBSITE_DIR / "application.zh-CN.html").read_text(encoding="utf-8")
+
+    assert "Turn the Project Into Defensible Application Evidence" in english
+    assert "One Project, Three Defensible Angles" in english
+    assert "CV · compact version" in english
+    assert "SOP · quantitative finance / MFE" in english
+    assert "Interview · approximately 60 seconds" in english
+    assert "Do not write “peer-reviewed publication.”" in english
+    assert "tradable alpha was not established" in english
+
+    assert "把项目转化为可信、可追问的申请证据" in chinese
+    assert "同一项目，三种合规叙事角度" in chinese
+    assert "申请英文表述" in chinese
+    assert "不要写 “peer-reviewed publication”" in chinese
+    assert "没有建立可交易 alpha" in chinese
+
+    for text in (english, chinese):
+        assert text.count('role="tab"') == 4
+        assert text.count('role="tabpanel"') == 4
+        assert "financial-10k-text-agent-application-brief.pdf" in text
+        assert "financial-10k-text-agent-application-kit.zip" in text
+        assert "docs/application_materials" in text
+
+
+def test_application_downloads_and_editable_sources_exist() -> None:
+    brief_pdf = WEBSITE_DIR / "assets" / "financial-10k-text-agent-application-brief.pdf"
+    kit_zip = WEBSITE_DIR / "assets" / "financial-10k-text-agent-application-kit.zip"
+    docs_dir = Path("docs/application_materials")
+
+    assert brief_pdf.is_file()
+    pdf_bytes = brief_pdf.read_bytes()
+    assert pdf_bytes.startswith(b"%PDF-")
+    assert len(pdf_bytes) > 30_000
+    assert pdf_bytes.count(b"/Type /Page") >= 2
+
+    expected_docs = {
+        "README.md",
+        "application_project_brief.md",
+        "application_copy_blocks.md",
+        "evidence_index.md",
+        "financial-10k-text-agent-application-brief.pdf",
+    }
+    assert expected_docs <= {path.name for path in docs_dir.iterdir()}
+
+    assert kit_zip.is_file()
+    with ZipFile(kit_zip) as archive:
+        assert expected_docs == set(archive.namelist())
+
+
+def test_every_page_links_the_application_kit() -> None:
+    for page in WEBSITE_DIR.glob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        if page.name.endswith(".zh-CN.html"):
+            assert 'href="application.zh-CN.html"' in text
+        else:
+            assert 'href="application.html"' in text
 
 
 def test_every_page_has_accessible_mobile_navigation() -> None:
