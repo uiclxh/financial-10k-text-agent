@@ -20,7 +20,10 @@
     <meta name="twitter:description" content="Leakage controls, rolling OOS design, parser review, bootstrap inference, and audit boundaries for the v4 package.">
     <meta name="twitter:image" content="https://www.filingfactor.tech/assets/og-card.png">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/styles.css">
+    <link rel="expect" href="#main" blocking="render">
     <script defer src="assets/site.js"></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Financial 10-K Text Agent","author":{"@type":"Person","name":"Xihang Lin"},"codeRepository":"https://github.com/uiclxh/financial-10k-text-agent","license":"https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE","programmingLanguage":"Python"}
@@ -33,22 +36,42 @@
         <a class="brand" href="index.html">Financial 10-K Text Agent</a>
         <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false"><span class="nav-toggle-icon" aria-hidden="true"></span><span>Menu</span></button>
         <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <div class="primary-nav-list">
           <a href="index.html">Overview</a>
           <a href="results.html">Results</a>
           <a href="methods.html" aria-current="page">Methods & Audit</a>
           <a href="results.html#reproducibility">Run Locally</a>
-          <a href="https://github.com/uiclxh/financial-10k-text-agent">GitHub ↗</a>
+          <a href="https://github.com/uiclxh/financial-10k-text-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
         </nav>
         <div class="language-switch" aria-label="Language switch">
-          <a class="switch-option is-active" href="methods.html" lang="en">English</a>
-          <a class="switch-option" href="methods.zh-CN.html" lang="zh-CN">Chinese</a>
+          <a class="switch-option is-active" href="methods.html" lang="en" aria-label="English">EN</a>
+          <a class="switch-option" href="methods.zh-CN.html" lang="zh-CN" aria-label="中文">中文</a>
         </div>
       </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
     <main id="main">
-      <section class="page-hero"><div class="container narrow"><span class="badge">Methods / Audit · v4</span><h1>Methods and Audit</h1><p class="hero-hook">Every claim must be linked to a timestamped, testable artifact.</p><p class="hero-subtitle">Filings, labels, splits, features, models, predictions, inference, portfolio diagnostics, and audit checks form one evidence chain.</p><p><code>50_company_public_fmp_alpha_2016_2025_v4</code></p><nav class="page-toc" aria-label="On this page"><a href="#research-flow">Research flow</a><a href="#controls">Controls</a><a href="#features">Features</a><a href="#parser-review">Parser review</a><a href="#claim-boundary">Claim boundary</a><a href="#boundary">Data boundary</a></nav></div></section>
-      <section class="section" id="research-flow"><div class="container"><div class="section-header"><p class="eyebrow">Leakage-safe research design</p><h2>Only Past Information Enters the Forecast</h2><p>Every text feature and model decision must be available before the prediction timestamp.</p></div><div class="leakage-flow-card" aria-label="Leakage-safe research flow"><div class="leakage-step"><span>1</span><strong>Filing timestamp</strong><small>SEC acceptance time defines information availability.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>2</span><strong>Section parsing</strong><small>Business, Risk Factors, Legal Proceedings, and MD&A are extracted.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>3</span><strong>Forward labels</strong><small>Volatility and CAR targets begin only after filing availability.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>4</span><strong>Rolling splits</strong><small>Train, validation, and test windows move through time with embargo purges.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>5</span><strong>Train-window features</strong><small>TF-IDF/SVD vocabularies are fit inside training windows only.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>6</span><strong>Validation-only tuning</strong><small>Hyperparameters are selected using validation Rank IC only.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>7</span><strong>Tie-aware test Rank IC</strong><small>Test ranking uses average ranks; constant predictions return zero Rank IC.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>8</span><strong>Evidence hierarchy</strong><small>Primary, robustness, and exploratory specifications remain separate.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>9</span><strong>Audit boundary</strong><small>Coverage, parser quality, data limitations, and claim strength are disclosed.</small></div></div></div></section>
+      <section class="page-hero"><div class="container narrow"><span class="badge">Methods / Audit · v4</span><h1>Methods and Audit</h1><p class="hero-hook">Every claim must be linked to a timestamped, testable artifact.</p><p class="hero-subtitle">Filings, labels, splits, features, models, predictions, inference, portfolio diagnostics, and audit checks form one evidence chain.</p><p class="release-id-row"><code id="release-id">50_company_public_fmp_alpha_2016_2025_v4</code> <button class="copy-inline-btn" type="button" data-copy-target="release-id" aria-label="Copy release ID">Copy</button></p></div></section>
+
+      <div class="doc-shell">
+        <aside class="doc-toc-wrap">
+          <nav class="doc-toc" aria-label="On this page">
+            <p class="doc-toc-title">On this page</p>
+            <div class="doc-toc-list">
+              <span class="toc-rail-thumb" aria-hidden="true"></span>
+              <a href="#research-flow" class="is-active" aria-current="location">Research flow</a>
+              <a href="#controls">Controls</a>
+              <a href="#features">Features</a>
+              <a href="#parser-review">Parser review</a>
+              <a href="#claim-boundary">Claim boundary</a>
+              <a href="#boundary">Data boundary</a>
+            </div>
+          </nav>
+        </aside>
+        <div class="doc-content">
+          <section class="section" id="research-flow"><div class="container"><div class="section-header"><p class="eyebrow">Leakage-safe research design</p><h2>Only Past Information Enters the Forecast</h2><p>Every text feature and model decision must be available before the prediction timestamp.</p></div><div class="leakage-flow-card" aria-label="Leakage-safe research flow"><div class="leakage-step"><span>1</span><strong>Filing timestamp</strong><small>SEC acceptance time defines information availability.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>2</span><strong>Section parsing</strong><small>Business, Risk Factors, Legal Proceedings, and MD&A are extracted.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>3</span><strong>Forward labels</strong><small>Volatility and CAR targets begin only after filing availability.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>4</span><strong>Rolling splits</strong><small>Train, validation, and test windows move through time with embargo purges.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>5</span><strong>Train-window features</strong><small>TF-IDF/SVD vocabularies are fit inside training windows only.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>6</span><strong>Validation-only tuning</strong><small>Hyperparameters are selected using validation Rank IC only.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>7</span><strong>Tie-aware test Rank IC</strong><small>Test ranking uses average ranks; constant predictions return zero Rank IC.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>8</span><strong>Evidence hierarchy</strong><small>Primary, robustness, and exploratory specifications remain separate.</small></div><div class="leakage-arrow" aria-hidden="true">↓</div><div class="leakage-step"><span>9</span><strong>Audit boundary</strong><small>Coverage, parser quality, data limitations, and claim strength are disclosed.</small></div></div></div></section>
       <section class="section muted" id="controls"><div class="container"><div class="section-header"><p class="eyebrow">Key controls</p><h2>Research Controls at a Glance</h2></div><div class="table-wrap"><table><thead><tr><th>Control</th><th>Implementation</th></tr></thead><tbody><tr><td>Event-time alignment</td><td>Filing timestamps define information availability.</td></tr><tr><td>Rolling OOS design</td><td>Train / validation / test windows roll through time.</td></tr><tr><td>Leakage control</td><td>Embargo purge and split-leakage logs.</td></tr><tr><td>Model selection</td><td>Validation-only Rank IC.</td></tr><tr><td>TF-IDF control</td><td>Train-window-only vocabulary fitting.</td></tr><tr><td>Incremental text diagnostic</td><td>Industry-neutral Rank IC and feature ablation.</td></tr><tr><td>Statistical uncertainty</td><td>Newey-West and clustered bootstrap confidence intervals.</td></tr><tr><td>Data snooping</td><td>Specification registry and multiple-testing report.</td></tr><tr><td>Parser quality</td><td>Manual review appendix for short or malformed sections.</td></tr></tbody></table></div></div></section>
       <section class="section" id="features"><div class="container split-section"><div><p class="eyebrow">Feature construction</p><h2>Financial Text Representations</h2><p>Loughran-McDonald dictionary tone and TF-IDF/SVD are built over full filing, Business, Risk Factors, Legal Proceedings, and MD&A scopes.</p></div><div class="table-wrap"><table><thead><tr><th>Feature set</th><th>Meaning</th></tr></thead><tbody><tr><td><code>industry_only</code></td><td>Training-window industry-mean baseline.</td></tr><tr><td><code>dictionary_only</code></td><td>Dictionary-tone text features.</td></tr><tr><td><code>tfidf_svd_only</code></td><td>TF-IDF/SVD text representations.</td></tr><tr><td><code>combined_text</code></td><td>Combined dictionary and text representation.</td></tr><tr><td><code>industry_plus_text</code></td><td>Industry features plus text features.</td></tr></tbody></table></div></div></section>
       <section class="section muted"><div class="container"><div class="method-callout"><span>Industry-neutral diagnostic</span><strong>Does text retain information after removing split-industry means?</strong><p>Industry-neutral Rank IC is a descriptive diagnostic, not a causal decomposition.</p></div></div></section>
@@ -59,6 +82,8 @@
             <div class="metric-card"><div class="metric-number">494</div><div class="metric-label">Short but included records</div></div></div><p class="section-note">Item 1A and Item 7 below 100 words are excluded from section-level features. Core sections from 100 to 499 words remain included but carry a warning.</p></div></section>
       <section class="section" id="claim-boundary"><div class="container"><div class="section-header"><p class="eyebrow">Evidence boundary</p><h2>Prediction and Trading Evidence Are Judged Separately</h2></div><div class="result-pair"><article class="result-card primary"><p class="eyebrow">Preregistered primary prediction</p><h3>Ridge · <code>realized_volatility_1_20</code></h3><div class="result-stat"><span>Rank IC</span><strong>0.2395</strong></div><p>Raw p-value 0.00067; supports exploratory volatility-ranking evidence.</p></article><article class="result-card diagnostic"><p class="eyebrow">Preregistered primary portfolio</p><h3>Monthly sector-neutral equal-weight</h3><div class="result-stat"><span>Sharpe</span><strong>-0.8539</strong></div><p>Raw p-value 0.1147; does not establish tradable alpha.</p></article></div></div></section>
       <section class="section" id="boundary"><div class="container"><div class="boundary-box"><h2>Formal Result Boundary</h2><p>Formal empirical-finance claims are blocked by data-boundary issues, not pipeline failures: mixed FMP/Yahoo data, applied-grade market-cap estimates, fixed 50-company panel, parser-quality limitations, and a small number of missing diagnostic model-label pairs.</p><p>The project should be interpreted as an applied-grade, auditable financial NLP workflow for exploratory volatility ranking.</p></div></div></section>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -68,8 +93,8 @@
           <a href="index.html">Home</a>
           <a href="results.html">Results</a>
           <a href="methods.html">Methods</a>
-          <a href="https://github.com/uiclxh">GitHub profile</a>
-          <a href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE">MIT License</a>
+          <a href="https://github.com/uiclxh" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+          <a href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
         </nav>
       </div>
     </footer>
