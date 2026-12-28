@@ -607,7 +607,7 @@ if ("IntersectionObserver" in window) {
     "aria-label",
     isChineseDoc ? "返回页面顶部" : "Back to top"
   );
-  backToTop.textContent = isChineseDoc ? "↑ 顶部" : "↑ Top";
+  backToTop.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span>${isChineseDoc ? "顶部" : "TOP"}</span>`;
   document.body.append(backToTop);
 
   backToTop.addEventListener("click", () => {
