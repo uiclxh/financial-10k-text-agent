@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
     <title>Auditable Financial NLP Research | Financial 10-K Text Agent</title>
     <meta name="description" content="An auditable financial NLP research pipeline testing whether SEC 10-K disclosures contain out-of-sample information about future volatility.">
     <meta name="author" content="Xihang Lin">
@@ -22,9 +24,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/styles.css?v=20261213b">
+    <link rel="stylesheet" href="assets/styles.css?v=20261228">
     <link rel="expect" href="#page-hero" blocking="render">
-    <script defer src="assets/site.js?v=20261213b"></script>
+    <script defer src="assets/site.js?v=20261228"></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Financial 10-K Text Agent","author":{"@type":"Person","name":"Xihang Lin"},"codeRepository":"https://github.com/uiclxh/financial-10k-text-agent","license":"https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE","programmingLanguage":"Python"}
     </script>
@@ -44,9 +46,17 @@
           <a href="https://github.com/uiclxh/financial-10k-text-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </nav>
-        <div class="language-switch" aria-label="Language switch">
+        <div class="header-controls">
+          <button class="theme-toggle" type="button">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="sr-only label-dark">Switch to dark theme</span>
+            <span class="sr-only label-light">Switch to light theme</span>
+          </button>
+          <div class="language-switch" aria-label="Language switch">
           <a class="switch-option is-active" href="index.html" lang="en" aria-label="English">EN</a>
           <a class="switch-option" href="index.zh-CN.html" lang="zh-CN" aria-label="中文">中文</a>
+        </div>
         </div>
       </div>
       <div class="scroll-progress" aria-hidden="true"></div>
@@ -67,11 +77,31 @@
                 <a class="btn btn-secondary" href="methods.html">Read Methods</a>
               </div>
             </div>
-            <aside class="claim-boundary-card" aria-label="Main takeaway">
-              <p class="eyebrow">30-second takeaway</p>
-              <h2>Prediction evidence, not a trading claim</h2>
-              <p>Across a fixed 50-company panel, the preregistered prediction is positive; the preregistered portfolio test is not.</p>
-              <strong>Supported: volatility ranking. Not established: tradable alpha.</strong>
+            <aside class="blueprint-card" aria-label="Auditable research loop">
+              <div class="blueprint-head"><strong>The Auditable Loop</strong><span>v4 · 50 firms</span></div>
+              <div class="blueprint-steps">
+                <a class="blueprint-step" href="results.html#filing-trace">
+                  <span class="blueprint-idx">01</span>
+                  <div class="blueprint-step-body"><strong>SEC 10-K &amp; Parser</strong><span>500 filings · manual section review</span></div>
+                  <span class="blueprint-chip">Trace →</span>
+                </a>
+                <a class="blueprint-step" href="methods.html#research-flow">
+                  <span class="blueprint-idx">02</span>
+                  <div class="blueprint-step-body"><strong>Rolling Splits &amp; Embargo</strong><span>2016–2025 · 0 look-ahead records</span></div>
+                  <span class="blueprint-chip">Design →</span>
+                </a>
+                <a class="blueprint-step" href="results.html#primary-result">
+                  <span class="blueprint-idx">03</span>
+                  <div class="blueprint-step-body"><strong>Preregistered Volatility Rank</strong><span>8,133 OOS · raw p = 0.00067</span></div>
+                  <span class="blueprint-chip is-pass">IC 0.2395</span>
+                </a>
+                <a class="blueprint-step" href="methods.html#boundary">
+                  <span class="blueprint-idx">04</span>
+                  <div class="blueprint-step-body"><strong>Portfolio &amp; Audit Boundary</strong><span>0 critical failures · 2 scope warnings</span></div>
+                  <span class="blueprint-chip is-warn">SR -0.8539</span>
+                </a>
+              </div>
+              <div class="blueprint-verdict">Supported: volatility ranking. Not established: tradable alpha.</div>
             </aside>
           </div>
           <div class="hero-kpi-grid" aria-label="v4 core metrics">
@@ -219,6 +249,21 @@
         </div>
       </section>
       <section class="section"><div class="container"><div class="boundary-box"><h2>Usage Boundary</h2><p>This is an applied-grade exploratory run, not CRSP/WRDS-equivalent formal asset-pricing evidence, a survivorship-free replication, a production trading system, proven tradable alpha, or investment advice.</p></div></div></section>
+      <section class="closing-cta-section">
+        <div class="container">
+          <div class="closing-cta">
+            <div class="closing-cta-copy">
+              <p class="eyebrow">Next step · Full audit trail</p>
+              <h2>Inspect the Working Paper &amp; Reproducible Code</h2>
+              <p>Read the complete empirical study on SSRN or verify every specification, test suite, and audit JSON in the public repository.</p>
+            </div>
+            <div class="closing-cta-actions">
+              <a class="btn btn-invert" href="https://ssrn.com/abstract=6974978" target="_blank" rel="noopener noreferrer">Read SSRN Paper ↗</a>
+              <a class="btn btn-invert-outline" href="https://github.com/uiclxh/financial-10k-text-agent" target="_blank" rel="noopener noreferrer">Explore GitHub Repo ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

@@ -4,9 +4,64 @@ const isChineseDoc = document.documentElement.lang?.toLowerCase().startsWith("zh
 const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileNavMq = window.matchMedia("(max-width: 860px)");
 const wideTocMq = window.matchMedia("(min-width: 1200px)");
+const darkSchemeMq = window.matchMedia("(prefers-color-scheme: dark)");
 
 function prefersReducedMotion() {
   return reducedMotionMq.matches;
+}
+
+/* --- 0. Two-state color-scheme toggle (persisted & cross-tab synced) --- */
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeToggle = document.querySelector(".theme-toggle");
+
+function getStoredScheme() {
+  try {
+    const value = localStorage.getItem("color-scheme");
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function getEffectiveScheme() {
+  return getStoredScheme() || (darkSchemeMq.matches ? "dark" : "light");
+}
+
+function applySchemeMeta(scheme) {
+  if (!colorSchemeMeta) return;
+  colorSchemeMeta.content =
+    scheme === "light" || scheme === "dark" ? scheme : "light dark";
+}
+
+if (themeToggle && colorSchemeMeta) {
+  applySchemeMeta(getStoredScheme());
+
+  themeToggle.addEventListener("click", () => {
+    const systemScheme = darkSchemeMq.matches ? "dark" : "light";
+    const targetScheme = getEffectiveScheme() === "dark" ? "light" : "dark";
+
+    if (targetScheme === systemScheme) {
+      try {
+        localStorage.removeItem("color-scheme");
+      } catch {
+        // Storage unavailable; apply in-memory override only.
+      }
+      applySchemeMeta(null);
+    } else {
+      try {
+        localStorage.setItem("color-scheme", targetScheme);
+      } catch {
+        // Storage unavailable; apply in-memory override only.
+      }
+      applySchemeMeta(targetScheme);
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme") {
+      applySchemeMeta(getStoredScheme());
+    }
+  });
 }
 
 /* --- 1. Header height sync, scroll sentinel & reading progress fallback --- */
@@ -575,14 +630,14 @@ if ("IntersectionObserver" in window) {
   ).observe(topThreshold);
 }
 
-/* --- 7. Chart viewport progressive grow --- */
+/* --- 7. Chart & Timeline viewport progressive grow --- */
 const charts = document.querySelectorAll(
-  ".model-chart-card, .ablation-chart, .ci-chart"
+  ".model-chart-card, .ablation-chart, .ci-chart, .timeline-card"
 );
 if (charts.length) {
   charts.forEach((chart) => {
     chart
-      .querySelectorAll(".rank-chart-row, .ablation-row, .ci-row")
+      .querySelectorAll(".rank-chart-row, .ablation-row, .ci-row, .timeline-row")
       .forEach((row, idx) => {
         row.style.setProperty("--row-index", String(idx));
       });
@@ -606,6 +661,112 @@ if (charts.length) {
       chartObserver.observe(chart);
     });
   }
+}
+
+/* --- 7b. Interactive Bootstrap CI Estimand Switch (Raw vs Industry-Neutral) --- */
+const ciSwitch = document.querySelector(".ci-mode-switch");
+if (ciSwitch) {
+  const ciChart = ciSwitch.closest(".ci-chart");
+  const ciButtons = [...ciSwitch.querySelectorAll("[data-ci-mode]")];
+  const ciRows = ciChart ? [...ciChart.querySelectorAll(".ci-row")] : [];
+
+  const CI_DATA = {
+    raw: {
+      point: "58.6%",
+      rows: [
+        {
+          left: "26%",
+          width: "65.2%",
+          range: "[-0.0050, 0.4841]",
+          crossZero: true,
+          metaEn: "Point: 0.2395 · p = 0.111 · Crosses zero (4 OOS clusters)",
+          metaZh: "点估计: 0.2395 · p = 0.111 · 跨零（仅 4 个样本外簇）",
+        },
+        {
+          left: "36.3%",
+          width: "40.3%",
+          range: "[0.0719, 0.3743]",
+          crossZero: false,
+          metaEn: "Point: 0.2395 · p = 0.005 · Positive 95% interval",
+          metaZh: "点估计: 0.2395 · p = 0.005 · 95% 区间为正",
+        },
+        {
+          left: "41.2%",
+          width: "32.4%",
+          range: "[0.1091, 0.3522]",
+          crossZero: false,
+          metaEn: "Point: 0.2395 · p = 0.001 · Positive 95% interval",
+          metaZh: "点估计: 0.2395 · p = 0.001 · 95% 区间为正",
+        },
+      ],
+    },
+    neutral: {
+      point: "53.6%",
+      rows: [
+        {
+          left: "11.2%",
+          width: "84.8%",
+          range: "[-0.1157, 0.5202]",
+          crossZero: true,
+          metaEn: "Point: 0.2023 · p = 0.117 · Crosses zero (industry-neutral)",
+          metaZh: "点估计: 0.2023 · p = 0.117 · 跨零（行业中性）",
+        },
+        {
+          left: "6.1%",
+          width: "77.6%",
+          range: "[-0.1546, 0.4273]",
+          crossZero: true,
+          metaEn: "Point: 0.2023 · p = 0.366 · Crosses zero (industry-neutral)",
+          metaZh: "点估计: 0.2023 · p = 0.366 · 跨零（行业中性）",
+        },
+        {
+          left: "2.8%",
+          width: "79.6%",
+          range: "[-0.1787, 0.4181]",
+          crossZero: true,
+          metaEn: "Point: 0.2023 · p = 0.357 · Crosses zero (industry-neutral)",
+          metaZh: "点估计: 0.2023 · p = 0.357 · 跨零（行业中性）",
+        },
+      ],
+    },
+  };
+
+  function applyCiMode(mode) {
+    const spec = CI_DATA[mode];
+    if (!spec) return;
+
+    ciButtons.forEach((btn) => {
+      const active = btn.dataset.ciMode === mode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    ciRows.forEach((row, idx) => {
+      const item = spec.rows[idx];
+      if (!item) return;
+      const interval = row.querySelector(".ci-interval");
+      const point = row.querySelector(".ci-point");
+      const code = row.querySelector(":scope > code");
+      if (interval) {
+        interval.style.setProperty("--ci-left", item.left);
+        interval.style.setProperty("--ci-width", item.width);
+        interval.classList.toggle("is-cross-zero", item.crossZero);
+      }
+      if (point) {
+        point.style.setProperty("--point-left", spec.point);
+      }
+      if (code) {
+        code.textContent = item.range;
+      }
+      row.setAttribute("data-meta", isChineseDoc ? item.metaZh : item.metaEn);
+    });
+  }
+
+  applyCiMode("raw");
+
+  ciButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyCiMode(btn.dataset.ciMode));
+  });
 }
 
 /* --- 8. Copy button handler --- */

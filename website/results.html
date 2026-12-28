@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
     <title>Results | Financial 10-K Text Agent</title>
     <meta name="description" content="V4 results, feature ablation, bootstrap inference, and audit artifacts for the Financial 10-K Text Agent.">
     <meta name="author" content="Xihang Lin">
@@ -22,9 +24,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/styles.css?v=20261213b">
+    <link rel="stylesheet" href="assets/styles.css?v=20261228">
     <link rel="expect" href="#page-hero" blocking="render">
-    <script defer src="assets/site.js?v=20261213b"></script>
+    <script defer src="assets/site.js?v=20261228"></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Financial 10-K Text Agent","author":{"@type":"Person","name":"Xihang Lin"},"codeRepository":"https://github.com/uiclxh/financial-10k-text-agent","license":"https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE","programmingLanguage":"Python"}
     </script>
@@ -44,9 +46,17 @@
           <a href="https://github.com/uiclxh/financial-10k-text-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </nav>
-        <div class="language-switch" aria-label="Language switch">
+        <div class="header-controls">
+          <button class="theme-toggle" type="button">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="sr-only label-dark">Switch to dark theme</span>
+            <span class="sr-only label-light">Switch to light theme</span>
+          </button>
+          <div class="language-switch" aria-label="Language switch">
           <a class="switch-option is-active" href="results.html" lang="en" aria-label="English">EN</a>
           <a class="switch-option" href="results.zh-CN.html" lang="zh-CN" aria-label="中文">中文</a>
+        </div>
         </div>
       </div>
       <div class="scroll-progress" aria-hidden="true"></div>
@@ -64,6 +74,15 @@
 
       <div class="doc-shell">
         <aside class="doc-toc-wrap">
+          <div class="sidebar-meta" aria-label="v4 run summary">
+            <p class="sidebar-meta-title">v4 Run Summary</p>
+            <dl class="sidebar-meta-list">
+              <div><dt>Panel</dt><dd>50 firms · 500 10-Ks</dd></div>
+              <div><dt>OOS preds</dt><dd>8,133</dd></div>
+              <div><dt>Primary IC</dt><dd>0.2395</dd></div>
+              <div><dt>Audit</dt><dd>0 fail · 2 warn</dd></div>
+            </dl>
+          </div>
           <nav class="doc-toc" aria-label="On this page">
             <p class="doc-toc-title">On this page</p>
             <div class="doc-toc-list">
@@ -277,7 +296,7 @@
             <p>Two thousand deterministic resamples. The orange line marks zero; intervals crossing it are inconclusive under that clustering choice.</p>
           </div>
           <div class="ci-chart" role="img" aria-label="Raw primary Rank IC confidence intervals under split, event-date, and ticker-cluster bootstrap. The split interval crosses zero; event-date and ticker intervals remain positive.">
-            <div class="chart-legend"><span class="legend-interval">95% confidence interval</span><span class="legend-zero">Zero</span></div>
+            <div class="ci-header-bar"><div class="chart-legend"><span class="legend-interval">95% confidence interval</span><span class="legend-zero">Zero</span></div><div class="ci-mode-switch" role="group" aria-label="Bootstrap estimand"><button class="ci-mode-btn is-active" type="button" data-ci-mode="raw" aria-pressed="true">Raw Rank IC</button><button class="ci-mode-btn" type="button" data-ci-mode="neutral" aria-pressed="false">Industry-neutral</button></div></div>
             <div class="ci-axis" aria-hidden="true"><span>-0.20</span><span>0</span><span>0.55</span></div>
             <div class="ci-row" tabindex="0" data-meta="Point: 0.2395 · p = 0.111 · Crosses zero (4 OOS clusters)">
               <div><strong>Split</strong><span>4 OOS clusters</span></div>
@@ -300,11 +319,23 @@
         </div>
       </section>
       <section class="section" id="coverage"><div class="container split-section equal-cards"><div class="boundary-box"><h2>Coverage and Controls</h2><p>Raw label coverage is 49.6%, eligible OOS coverage is 100%, model-expected prediction coverage is 98.546%, and primary prediction / portfolio coverage is 100%.</p></div><div class="boundary-box"><h2>Data Boundary</h2><p>This public-source experiment uses mixed FMP/Yahoo market data and applied-grade market-cap estimates. It is not a CRSP/WRDS-equivalent survivorship-free replication.</p></div></div></section><section class="section muted"><div class="container"><div class="section-header"><p class="eyebrow">Representative evidence files</p><h2>Inspect the Public Artifacts</h2></div><div class="artifact-grid"><a class="artifact-card" aria-label="Factor Card - fastest result summary" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/factor_card.md" target="_blank" rel="noopener noreferrer"><span>Factor Card</span><span>fastest result summary</span></a><a class="artifact-card" aria-label="Empirical Report - full narrative report" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/empirical_report.md" target="_blank" rel="noopener noreferrer"><span>Empirical Report</span><span>full narrative report</span></a><a class="artifact-card" aria-label="Feature Ablation - text versus industry" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/feature_ablation_summary.json" target="_blank" rel="noopener noreferrer"><span>Feature Ablation</span><span>text versus industry</span></a><a class="artifact-card" aria-label="Audit Report - coverage and warnings" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json" target="_blank" rel="noopener noreferrer"><span>Audit Report</span><span>coverage and warnings</span></a><a class="artifact-card" aria-label="Multiple Testing - specification families" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/multiple_testing_report.json" target="_blank" rel="noopener noreferrer"><span>Multiple Testing</span><span>specification families</span></a><a class="artifact-card" aria-label="Parser Review - section quality appendix" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/parser_manual_review_appendix.md" target="_blank" rel="noopener noreferrer"><span>Parser Review</span><span>section quality appendix</span></a></div></div></section>
-      <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">Reproducibility</p><h2>Run the Public Code Locally</h2></div><div class="code-card"><div class="code-toolbar"><span>Shell</span><button class="copy-button" type="button" data-copy-target="run-code">Copy</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
+      <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">Reproducibility</p><h2>Run the Public Code Locally</h2></div><div class="code-card"><div class="code-terminal"><div class="code-toolbar"><div class="code-toolbar-left"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>bash · local verification</span></div><button class="copy-button" type="button" data-copy-target="run-code">Copy</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
 cd financial-10k-text-agent
 python -m pip install -e ".[dev]"
 python -m ruff check .
-python -m pytest</code></pre><p class="small-note">Raw licensed inputs are not included in the public repository.</p></div></div></section>
+python -m pytest</code></pre></div><p class="small-note">Raw licensed inputs are not included in the public repository.</p></div></div></section>
+          <nav class="doc-pager" aria-label="Page navigation">
+            <a class="doc-pager-link" href="index.html">
+              <span class="doc-pager-dir">← Previous</span>
+              <strong>Overview</strong>
+              <span>60-second summary &amp; evidence hierarchy</span>
+            </a>
+            <a class="doc-pager-link is-next" href="methods.html">
+              <span class="doc-pager-dir">Next →</span>
+              <strong>Methods &amp; Audit</strong>
+              <span>Leakage controls, rolling splits &amp; boundaries</span>
+            </a>
+          </nav>
         </div>
       </div>
     </main>

@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
     <title>结果 | Financial 10-K Text Agent</title>
     <meta name="description" content="Financial 10-K Text Agent 的 v4 结果、特征消融、bootstrap 推断与审计文件。">
     <meta name="author" content="Xihang Lin">
@@ -22,9 +24,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/styles.css?v=20261213b">
+    <link rel="stylesheet" href="assets/styles.css?v=20261228">
     <link rel="expect" href="#page-hero" blocking="render">
-    <script defer src="assets/site.js?v=20261213b"></script>
+    <script defer src="assets/site.js?v=20261228"></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Financial 10-K Text Agent","author":{"@type":"Person","name":"Xihang Lin"},"codeRepository":"https://github.com/uiclxh/financial-10k-text-agent","license":"https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE","programmingLanguage":"Python"}
     </script>
@@ -44,9 +46,17 @@
           <a href="https://github.com/uiclxh/financial-10k-text-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </nav>
-        <div class="language-switch" aria-label="语言切换">
+        <div class="header-controls">
+          <button class="theme-toggle" type="button">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="sr-only label-dark">切换到深色主题</span>
+            <span class="sr-only label-light">切换到浅色主题</span>
+          </button>
+          <div class="language-switch" aria-label="语言切换">
           <a class="switch-option" href="results.html" lang="en" aria-label="English">EN</a>
           <a class="switch-option is-active" href="results.zh-CN.html" lang="zh-CN" aria-label="中文">中文</a>
+        </div>
         </div>
       </div>
       <div class="scroll-progress" aria-hidden="true"></div>
@@ -64,6 +74,15 @@
 
       <div class="doc-shell">
         <aside class="doc-toc-wrap">
+          <div class="sidebar-meta" aria-label="v4 运行摘要">
+            <p class="sidebar-meta-title">v4 运行摘要</p>
+            <dl class="sidebar-meta-list">
+              <div><dt>样本面板</dt><dd>50 公司 · 500 份</dd></div>
+              <div><dt>样本外预测</dt><dd>8,133</dd></div>
+              <div><dt>主 Rank IC</dt><dd>0.2395</dd></div>
+              <div><dt>审计状态</dt><dd>0 失败 · 2 警告</dd></div>
+            </dl>
+          </div>
           <nav class="doc-toc" aria-label="本页导航">
             <p class="doc-toc-title">本页目录</p>
             <div class="doc-toc-list">
@@ -277,7 +296,7 @@
             <p>使用 2,000 次确定性重抽样。橙色线表示零；区间跨过零时，在该聚类方式下结论不充分。</p>
           </div>
           <div class="ci-chart" role="img" aria-label="原始主 Rank IC 在 split、事件日和 ticker 聚类 bootstrap 下的置信区间。Split 区间跨过零；事件日和 ticker 区间保持为正。">
-            <div class="chart-legend"><span class="legend-interval">95% 置信区间</span><span class="legend-zero">零</span></div>
+            <div class="ci-header-bar"><div class="chart-legend"><span class="legend-interval">95% 置信区间</span><span class="legend-zero">零</span></div><div class="ci-mode-switch" role="group" aria-label="Bootstrap 估计量切换"><button class="ci-mode-btn is-active" type="button" data-ci-mode="raw" aria-pressed="true">原始 Rank IC</button><button class="ci-mode-btn" type="button" data-ci-mode="neutral" aria-pressed="false">行业中性</button></div></div>
             <div class="ci-axis" aria-hidden="true"><span>-0.20</span><span>0</span><span>0.55</span></div>
             <div class="ci-row" tabindex="0" data-meta="点估计: 0.2395 · p = 0.111 · 跨零（仅 4 个样本外簇）">
               <div><strong>Split</strong><span>4 个样本外簇</span></div>
@@ -300,11 +319,23 @@
         </div>
       </section>
       <section class="section" id="coverage"><div class="container split-section equal-cards"><div class="boundary-box"><h2>覆盖率与控制</h2><p>原始标签覆盖率为 49.6%，合格样本外覆盖率为 100%，模型预期预测覆盖率为 98.546%，主预测 / 主组合覆盖率为 100%。</p></div><div class="boundary-box"><h2>数据边界</h2><p>本公开数据实验使用 FMP/Yahoo 混合市场数据和应用级市值估计，不是 CRSP/WRDS 等价的无幸存者偏差复现。</p></div></div></section><section class="section muted"><div class="container"><div class="section-header"><p class="eyebrow">代表性证据文件</p><h2>查看公开文件</h2></div><div class="artifact-grid"><a class="artifact-card" aria-label="因子卡片 - 最快结果摘要" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/factor_card.md" target="_blank" rel="noopener noreferrer"><span>因子卡片</span><span>最快结果摘要</span></a><a class="artifact-card" aria-label="实证报告 - 完整文字报告" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/empirical_report.md" target="_blank" rel="noopener noreferrer"><span>实证报告</span><span>完整文字报告</span></a><a class="artifact-card" aria-label="特征消融 - 文本与行业对比" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/feature_ablation_summary.json" target="_blank" rel="noopener noreferrer"><span>特征消融</span><span>文本与行业对比</span></a><a class="artifact-card" aria-label="审计报告 - 覆盖率与警告" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/audit_report.json" target="_blank" rel="noopener noreferrer"><span>审计报告</span><span>覆盖率与警告</span></a><a class="artifact-card" aria-label="多重检验 - 规格族" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/multiple_testing_report.json" target="_blank" rel="noopener noreferrer"><span>多重检验</span><span>规格族</span></a><a class="artifact-card" aria-label="Parser 复核 - section 质量附录" href="https://github.com/uiclxh/financial-10k-text-agent/blob/main/docs/results/50_company_public_fmp_alpha_2016_2025_v4/parser_manual_review_appendix.md" target="_blank" rel="noopener noreferrer"><span>Parser 复核</span><span>section 质量附录</span></a></div></div></section>
-      <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">可复现性</p><h2>在本地运行公开代码</h2></div><div class="code-card"><div class="code-toolbar"><span>Shell</span><button class="copy-button" type="button" data-copy-target="run-code">复制</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
+      <section class="section muted" id="reproducibility"><div class="container narrow"><div class="section-header"><p class="eyebrow">可复现性</p><h2>在本地运行公开代码</h2></div><div class="code-card"><div class="code-terminal"><div class="code-toolbar"><div class="code-toolbar-left"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>bash · 本地复现验证</span></div><button class="copy-button" type="button" data-copy-target="run-code">复制</button></div><pre id="run-code"><code>git clone https://github.com/uiclxh/financial-10k-text-agent.git
 cd financial-10k-text-agent
 python -m pip install -e ".[dev]"
 python -m ruff check .
-python -m pytest</code></pre><p class="small-note">公开仓库不包含原始授权输入数据。</p></div></div></section>
+python -m pytest</code></pre></div><p class="small-note">公开仓库不包含原始授权输入数据。</p></div></div></section>
+          <nav class="doc-pager" aria-label="页面跳转">
+            <a class="doc-pager-link" href="index.zh-CN.html">
+              <span class="doc-pager-dir">← 上一页</span>
+              <strong>项目概览</strong>
+              <span>60 秒读懂项目与证据层级</span>
+            </a>
+            <a class="doc-pager-link is-next" href="methods.zh-CN.html">
+              <span class="doc-pager-dir">下一页 →</span>
+              <strong>方法与审计</strong>
+              <span>防泄漏控制、滚动切分与数据边界</span>
+            </a>
+          </nav>
         </div>
       </div>
     </main>
