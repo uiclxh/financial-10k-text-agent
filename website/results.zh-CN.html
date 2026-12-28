@@ -24,9 +24,9 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/styles.css?v=20261228">
+    <link rel="stylesheet" href="assets/styles.css?v=20261228b">
     <link rel="expect" href="#page-hero" blocking="render">
-    <script defer src="assets/site.js?v=20261228"></script>
+    <script defer src="assets/site.js?v=20261228b"></script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Financial 10-K Text Agent","author":{"@type":"Person","name":"Xihang Lin"},"codeRepository":"https://github.com/uiclxh/financial-10k-text-agent","license":"https://github.com/uiclxh/financial-10k-text-agent/blob/main/LICENSE","programmingLanguage":"Python"}
     </script>
@@ -295,7 +295,7 @@
             <h2>主 Rank IC 置信区间</h2>
             <p>使用 2,000 次确定性重抽样。橙色线表示零；区间跨过零时，在该聚类方式下结论不充分。</p>
           </div>
-          <div class="ci-chart" role="img" aria-label="原始主 Rank IC 在 split、事件日和 ticker 聚类 bootstrap 下的置信区间。Split 区间跨过零；事件日和 ticker 区间保持为正。">
+          <div class="ci-chart" role="region" aria-label="原始主 Rank IC 在 split、事件日和 ticker 聚类 bootstrap 下的置信区间。Split 区间跨过零；事件日和 ticker 区间保持为正。">
             <div class="ci-header-bar"><div class="chart-legend"><span class="legend-interval">95% 置信区间</span><span class="legend-zero">零</span></div><div class="ci-mode-switch" role="group" aria-label="Bootstrap 估计量切换"><button class="ci-mode-btn is-active" type="button" data-ci-mode="raw" aria-pressed="true">原始 Rank IC</button><button class="ci-mode-btn" type="button" data-ci-mode="neutral" aria-pressed="false">行业中性</button></div></div>
             <div class="ci-axis" aria-hidden="true"><span>-0.20</span><span>0</span><span>0.55</span></div>
             <div class="ci-row" tabindex="0" data-meta="点估计: 0.2395 · p = 0.111 · 跨零（仅 4 个样本外簇）">
